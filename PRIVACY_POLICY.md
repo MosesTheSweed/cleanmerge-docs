@@ -47,7 +47,7 @@ The arrival check, late-reply forwarding, and portal suggestions are on by defau
 CleanMerge stores app data in **Atlassian Forge hosted storage** (the Forge Key-Value Store) for your installation:
 
 - **Project defaults:** matching sensitivity, copy options, link type, closing transition and resolution, custom closing messages, and the on/off settings for automatic features.
-- **Merge and undo records:** issue keys, the account ID and display name of the user who merged, timestamps, status, copy options, skipped items, errors, and identifiers of copied comments, attachments, links, watchers, and work logs. These records also include watcher account IDs and attachment file names.
+- **Merge and undo records:** issue keys, the Atlassian account ID of the user who merged, timestamps, status, copy options, skipped items, errors, and identifiers of copied comments, attachments, links, watchers, and work logs. These records also include watcher account IDs and attachment file names. CleanMerge stores Atlassian account IDs only. Display names are looked up live when history or CSV exports are viewed and are not retained.
 - **Data needed to restore tickets during undo:** the kept ticket's previous description, labels, and components; the previous status and resolution of each duplicate; and the previous text of CleanMerge duplicate notes and **Possible Duplicates** field values.
 - **Merged-ticket pointers:** which duplicate was merged into which ticket, used to forward late replies.
 - **Background job progress:** the user, issue keys, and progress of larger merges. Forge's asynchronous queue carries the merge plan while the job runs.
@@ -80,7 +80,7 @@ Changes written to Jira, such as copied comments, attachments, links, watchers, 
 - **GitHub** hosts this public documentation site. As with any website, GitHub receives standard request information, such as your IP address, when you visit it.
 - Atlassian handles Marketplace purchases and payment details. CleanMerge does not collect payment details or passwords.
 
-CSV exports are downloaded by the user who requests them. What happens to an exported file afterwards is controlled by your organization.
+CSV exports are downloaded by the user who requests them. What happens to an exported file afterwards is controlled by your organization. In Merge History and CSV exports, the who column is resolved at view time, and closed or unresolved users appear as "Former user".
 
 ## 8. Data location and residency
 
@@ -89,7 +89,8 @@ CleanMerge stores its app data only in Atlassian Forge hosted storage, which sup
 ## 9. Data retention and deletion
 
 - CleanMerge data remains in your site's Forge hosted storage while the app is installed. The app has no automatic cleanup schedule for stored merge records. The 7-day undo period limits when a merge can be undone; it does not delete the merge record.
-- Merge History shows the 100 most recent merges for each project. Older records drop out of that list but remain stored.
+- Merge History shows the 100 most recent merges for each project. Older records drop out of that list but remain stored. The who column is resolved at view time, and closed or unresolved users appear as "Former user".
+- CleanMerge reports the Atlassian account IDs it stores to Atlassian on a weekly cycle using Atlassian's Personal Data Reporting API, and anonymizes stored references for accounts that Atlassian reports as closed. Merge and job records keep an "anonymized" marker, and per-user review-prompt state is deleted.
 - Undo removes the pointer that forwards late replies from the restored duplicates. The merge record remains in history with an updated status.
 - When you replace an outage by marking a new master ticket, the new outage state replaces the project's previous outage state.
 - The app does not offer a control to delete individual records. To delete all of CleanMerge's stored app data, a Jira admin can uninstall the app. Export your Merge History to CSV first if you need a copy.

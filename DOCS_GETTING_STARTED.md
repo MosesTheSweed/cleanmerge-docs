@@ -64,8 +64,8 @@ If someone adds a public comment to a duplicate after it was merged, CleanMerge 
 
 ## 6. Review history and undo a merge
 
-- **Project history:** Open **CleanMerge → Merge History** to see the project's 100 most recent merges, open a merge to see its steps, or select **Export CSV**.
-- **Site-wide history:** Jira administrators can open **CleanMerge merge history** from Jira's admin Apps pages to see merges across all projects.
+- **Project history:** Open **CleanMerge → Merge History** to see the project's 100 most recent merges, open a merge to see its steps, or select **Export CSV**. The who column is resolved at view time, and closed or unresolved users appear as "Former user".
+- **Site-wide history:** Jira administrators can open **CleanMerge merge history** from Jira's admin Apps pages to see merges across all projects. The who column is resolved at view time, and closed or unresolved users appear as "Former user".
 - **Undo:** Select **Undo** within 7 days of the merge. CleanMerge removes the items the merge copied, restores the kept ticket's previous description, labels, and components, and returns each duplicate to its previous status when the workflow allows it.
 
 Undo cannot recall notifications or emails already sent, or reverse external automations triggered by closing a ticket. If a workflow cannot return a ticket to its exact previous status, CleanMerge shows a warning. There is no Redo after an undo.
@@ -97,7 +97,7 @@ Customers see only requests they reported or participate in, and requests shared
 
 ## 10. Uninstall
 
-Export any Merge History you want to keep, and complete any needed undos, before uninstalling. See the [Privacy Policy](PRIVACY_POLICY.md) for how stored data is deleted.
+Export any Merge History you want to keep, and complete any needed undos, before uninstalling. CSV export resolves the who column at view time, and closed or unresolved users appear as "Former user". See the [Privacy Policy](PRIVACY_POLICY.md) for how stored data is deleted.
 
 ## Support
 

@@ -30,6 +30,7 @@ This document helps Jira administrators and security reviewers evaluate CleanMer
 | `read:servicedesk-request` | Read JSM request participants and the open requests a portal customer can see |
 | `write:servicedesk-request` | Post JSM public replies and internal notes |
 | `write:app-data:jira` | Write the app-owned **Possible Duplicates** custom field |
+| `report:personal-data` | Report stored account IDs to Atlassian for privacy compliance |
 
 CleanMerge does not ask for passwords, API tokens, or shared secrets.
 
@@ -39,7 +40,7 @@ CleanMerge does not ask for passwords, API tokens, or shared secrets.
 - The merge preview checks permissions and lists copy steps that will be skipped. Skipped items remain on the original duplicate and can be copied later.
 - Automatic checks for new issues and new comments run **as the app** (`asApp()`) because no user is signed in for those events. CleanMerge also uses app access to clean up its own duplicate notes and to restore or remove comments during undo when needed. The arrival check and late-reply forwarding can each be turned off per project.
 - Jira administrators have a separate **CleanMerge merge history** page in Jira settings, which lists merges across the site.
-- Project Merge History, CSV export, and project defaults are available from each project's CleanMerge page. Project defaults are shared by everyone working in that project.
+- Project Merge History, CSV export, and project defaults are available from each project's CleanMerge page. Project defaults are shared by everyone working in that project. In Merge History and CSV exports, the who column is resolved at view time, and closed or unresolved users appear as "Former user".
 - CleanMerge validates issue and project keys, limits each merge to 20 duplicates, limits the length of saved settings, and escapes CSV cells that could be interpreted as spreadsheet formulas.
 
 ## 4. Customer portal and comment privacy
@@ -53,7 +54,7 @@ During JSM merges, copied comments are internal by default, and internal comment
 CleanMerge reads issue and request content, comments, attachments, links, work logs, and related user information. Its Forge storage holds:
 
 - Project defaults
-- Merge history and undo records, including the merging user's account ID and display name and a snapshot of the kept ticket's previous description, labels, and components
+- Merge history and undo records, including the merging user's Atlassian account ID and a snapshot of the kept ticket's previous description, labels, and components. CleanMerge stores Atlassian account IDs only. Display names are looked up live when history or CSV exports are viewed and are not retained.
 - Pointers from merged duplicates to the kept ticket
 - Background job progress and errors
 - Outage mode state and broadcast messages
@@ -77,12 +78,13 @@ Reference: [Forge data residency](https://developer.atlassian.com/platform/forge
 - The app has no control for deleting individual stored records. To delete all stored app data, uninstall CleanMerge.
 - On uninstall, Atlassian soft-deletes the app's Forge hosted storage. Atlassian's current documentation gives a storage retention period of 28 days after uninstallation.
 - Content written to Jira remains in Jira until the customer changes or deletes it.
+- CleanMerge reports the Atlassian account IDs it stores to Atlassian on a weekly cycle using Atlassian's Personal Data Reporting API, and anonymizes stored references for accounts that Atlassian reports as closed. Merge and job records keep an "anonymized" marker, and per-user review-prompt state is deleted.
 
 Reference: [Data lifecycle for Forge-hosted storage](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/)
 
 ## 8. Auditability
 
-Each merge record shows who performed the merge, when, which tickets were involved, which items were copied or skipped, and whether the merge was undone. Project **Merge History** offers Undo and CSV export. Jira administrators can review merges from every project and the steps of each merge on the admin **CleanMerge merge history** page.
+Each merge record shows who performed the merge, when, which tickets were involved, which items were copied or skipped, and whether the merge was undone. Project **Merge History** offers Undo and CSV export. The who column is resolved at view time, and closed or unresolved users appear as "Former user". Jira administrators can review merges from every project and the steps of each merge on the admin **CleanMerge merge history** page.
 
 ## 9. Platform security and other providers
 
